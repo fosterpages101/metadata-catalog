@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metadata Catalog: Bridging AI & Data</title>
+    <style>
+        :root {
+            --bg: #f4f7f6;
+            --primary: #2c3e50;
+            --accent: #3498db;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--primary);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            padding: 40px 0;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .slide {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .slide.active { display: block; }
+
+        .visual-box {
+            background: #eee;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            min-height: 200px;
+            border: 2px dashed #ccc;
+        }
+
+        .db-icon { font-size: 50px; text-align: center; }
+        .ai-bot { font-size: 60px; filter: grayscale(100%); transition: 0.5s; }
+        .catalog { font-size: 50px; opacity: 0; transform: translateY(20px); transition: 0.5s; }
+
+        .active .ai-online { filter: grayscale(0%) drop-shadow(0 0 10px #3498db); }
+        .active .catalog-visible { opacity: 1; transform: translateY(0); }
+
+        .controls {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-prev { background: #95a5a6; color: white; }
+        .btn-next { background: var(--accent); color: white; }
+
+        h2 { color: var(--accent); }
+        ul { line-height: 1.6; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Solving the AI Infrastructure Problem</h1>
+        <p>From Siloed Databases to Natural Language Insights</p>
+    </header>
+
+    <div class="slide active" id="slide1">
+        <h2>Phase 1: The "Before" (The Silo Problem)</h2>
+        <p>AI cannot reason over what it cannot see. Without a catalog, our data is invisible to modern LLMs.</p>
+        <div class="visual-box">
+            <div class="db-icon">🗄️<br><small>DB 1</small></div>
+            <div class="db-icon">🗄️<br><small>DB 2</small></div>
+            <div class="ai-bot">🤖<br><small style="font-size: 12px; color: var(--danger);">Access Denied: No Context</small></div>
+            <div class="db-icon">🗄️<br><small>DB 3</small></div>
+        </div>
+        <ul>
+            <li><strong>The Problem:</strong> Schemas change (SCD Type 2), documentation is manual/outdated.</li>
+            <li><strong>AI Impact:</strong> LLMs hallucinate or fail because they lack the "map" of our infrastructure.</li>
+            <li><strong>The Cost:</strong> Engineering spends 80% of time explaining schemas to POs/Stakeholders.</li>
+        </ul>
+    </div>
+
+    <div class="slide" id="slide2">
+        <h2>Phase 2: The Infrastructure (The Catalog)</h2>
+        <p>An automated engine that scans our silos and tracks changes in real-time.</p>
+        <div class="visual-box">
+            <div class="db-icon">🗄️</div>
+            <div class="catalog-visible" style="font-size: 80px;">📑</div>
+            <div class="db-icon">🗄️</div>
+        </div>
+        <ul>
+            <li><strong>Automated Scanning:</strong> No more manual Wiki pages. We track every column change.</li>
+            <li><strong>Data Health:</strong> Automatically flags when models break or data drifts.</li>
+            <li><strong>The "Brain":</strong> This is the foundation that makes AI "Smart" about our specific business.</li>
+        </ul>
+    </div>
+
+    <div class="slide" id="slide3">
+        <h2>Phase 3: The "After" (AI-Powered Product)</h2>
+        <p>Now, the AI uses the Catalog as its reference book to answer natural language questions.</p>
+        <div class="visual-box">
+            <div style="background: white; padding: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                <i>"Show me casino promos in MN from last week"</i>
+            </div>
+            <div class="ai-online" style="font-size: 60px;">🤖✨</div>
+            <div style="text-align: center;">
+                <div style="font-size: 20px;">✅ SQL Generated</div>
+                <div style="font-size: 20px;">📊 Metric Delivered</div>
+            </div>
+        </div>
+        <ul>
+            <li><strong>Self-Service:</strong> POs ask questions in plain English—AI writes the SQL via the Catalog context.</li>
+            <li><strong>Validation:</strong> AI checks the Metadata to ensure the query is accurate before running.</li>
+            <li><strong>Scale:</strong> Add a new database, the Catalog scans it, and the AI knows about it instantly.</li>
+        </ul>
+    </div>
+
+    <div class="controls">
+        <button class="btn-prev" onclick="changeSlide(-1)">Previous</button>
+        <button class="btn-next" onclick="changeSlide(1)">Next Step</button>
+    </div>
+</div>
+
+<script>
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide');
+
+    function changeSlide(direction) {
+        slides[currentSlide].classList.remove('active');
+        currentSlide = (currentSlide + direction + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+    }
+</script>
+
+</body>
+</html>
